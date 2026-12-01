@@ -15,7 +15,7 @@ Soccer analysis skills on StrikerAPI: game previews, player and team research, a
 
 ## Data it sends
 
-The skills call the StrikerAPI MCP server at `mcp.strikerapi.com`. Each call sends the tool name and its inputs (teams, players, dates, seasons) with your StrikerAPI API key, and returns data. Nothing from your files or conversation is sent beyond what a tool call needs. Calls use credits on your StrikerAPI account; a free key at https://strikerapi.com/signup includes monthly credits.
+The skills call the StrikerAPI MCP server at `mcp.strikerapi.com`. Each call sends the tool name and its inputs (teams, players, dates, seasons) with your StrikerAPI API key, and returns data. Nothing from your files or conversation is sent beyond what a tool call needs. Calls use credits on your StrikerAPI account; a free key at https://strikerapi.com/signup?utm_source=github&utm_medium=plugin-readme&utm_campaign=soccer-data includes monthly credits.
 
 Privacy policy: https://strikerapi.com/privacy
 
