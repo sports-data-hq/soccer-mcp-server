@@ -1,6 +1,6 @@
 ---
 name: soccer-player-props-research
-description: "Use when the user asks about soccer player prop prices as information: 'Haaland anytime scorer odds', 'how often does Saka score when he's priced like this', 'Palmer shots on target line', 'who's most likely to score in Arsenal Chelsea according to the market', 'did the price move on Salah', 'is Isak worth looking at for first goalscorer'. Shows prices by sportsbook, the market's no-margin probability, the player's record against similar lines with minutes, and how the price moved. Covers anytime, first and last goalscorer, shots, shots on target, assists and cards where the league holds them, and checks whether the player is in the squad before reading a price. Never says which side to take. Not for match previews (see soccer-match-preview), expected goals stories (see soccer-xg-breakdown) or general odds math (see odds-market-analysis)."
+description: "Use when the user asks about soccer player prop prices as information: 'Haaland anytime scorer odds', 'how often does Saka score when he's priced like this', 'Palmer shots on target line', 'who's most likely to score in Arsenal Chelsea according to the market', 'did the price move on Salah', 'is Isak worth looking at for first goalscorer'. Shows prices by sportsbook, the market's no-margin probability, the player's record against similar lines with minutes, and how the price moved. Covers anytime, first and last goalscorer, shots, shots on target, assists and cards where the league holds them, and checks whether the player is in the squad before reading a price. Never says which side to take. Not for match previews (see soccer-match-preview), expected goals stories (see soccer-xg-breakdown) or general odds math (see market-vs-model)."
 metadata:
   version: 2.2.0
   author: SportsDataHQ
@@ -11,7 +11,7 @@ metadata:
 Prop prices are the market's view of one player's match. This skill lays them out, turns them into probability, and checks them against what the player actually did, with minutes and starting status as the main context. It never recommends a side, a stake or a bet.
 
 ## Before you start
-- For anything across matches, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across matches, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the StrikerAPI MCP server. Prices move until kick-off; always call, never recall.
 - Leagues with props: the Premier League (`soccer`), La Liga, Serie A, the Bundesliga, Ligue 1, MLS and the Champions League. Each tool's league list is the authority.
 - Seasons are named by the year they start (2025 = 2025-26); MLS, NWSL, Liga MX, Brazil and Argentina use the calendar year.

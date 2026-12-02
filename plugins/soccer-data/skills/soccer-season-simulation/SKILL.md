@@ -11,7 +11,7 @@ metadata:
 A league table is a sum of results already played plus fixtures to come. This skill simulates the fixtures to come from our Elo ratings and reports how often each club finishes in each place. The method is simple and is stated every time; it is our model, not the market's.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the StrikerAPI MCP server (`https://mcp.strikerapi.com/mcp`). Call them; never fill in a number from memory.
 - `season` is named by the year it starts (2025 = 2025-26); MLS, NWSL, Liga MX, Brazil and Argentina use calendar years. Pass `league` (soccer is the Premier League; others by key). Clubs accept names or abbreviations (`list_teams`, 1 cr).
 - Inputs: the current table (`get_standings`), our ratings (`get_ratings`: a 100-point gap is about a 64% expected score for the stronger side at a neutral venue) and the remaining fixtures (`list_games`, or `get_schedule` for the next 1 to 30 days). If the remaining fixtures cannot all be listed, say so and simulate only what was listed; do not invent fixtures.

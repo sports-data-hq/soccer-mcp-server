@@ -11,7 +11,7 @@ metadata:
 An FPL transfer is worth making when the points gained over the next few gameweeks beat the cost, which is the 4-point hit if you spend more than your free transfers. The signals the data holds are minutes, shot-based scoring rates, fixtures and the market's goal expectations. Prices, ownership, injury news and gameweek dates are not in the data, so the user supplies them.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the StrikerAPI MCP server. `season` is the year the season starts (2025 = 2025-26). The default league is the Premier League; pass `league` for others. Player ids come from `search_players(name)` (1 cr).
 - Ask the user to paste: their 15 players (positions, teams, selling prices if known), money in the bank, free transfers, and the prices of any targets. Prices, ownership and chip status are not in the data; never state a price from memory.
 - Availability: `get_availability(team)` (5 cr a club, 10 the whole league; `absent_only: true` for just the missing) for the clubs involved; never bring in a player marked `absent`, and treat `missed_last_squad` as a minutes risk. There is no injury report, so news not yet visible in the squads comes from the user; say a player's minutes risk is unconfirmed unless the log shows him playing.

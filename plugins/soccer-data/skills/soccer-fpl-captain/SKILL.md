@@ -11,7 +11,7 @@ metadata:
 A captain doubles one player's points, so the choice rewards minutes security plus goal threat in the fixture. The market's price for an anytime goal is the cleanest single read of that threat, and our shot-based rates and the opponent's record fill in when no price exists. Ownership is not in the data, so differential talk needs the user's pasted figure.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the StrikerAPI MCP server. `season` is the year the season starts (2025 = 2025-26). The default league is the Premier League; pass `league` for others. Player ids come from `search_players(name)` (1 cr).
 - Ask for the shortlist (or the whole squad). Ownership percentages are not in the data; without them, give the ranking only and say the differential call needs ownership.
 - Availability: `get_availability(team)` (5 cr a club, 10 the whole league; `absent_only: true` for just the missing) for each shortlisted player's club. `absent` means missing from the club's last two or more matchday squads (injured, suspended, ill or dropped; the tool can't say which), `missed_last_squad` means the latest one. Drop an absent player from the ranking and say why; flag a missed-last-squad player as a minutes risk. There is no injury report, so still ask the user for news the squads can't show yet.

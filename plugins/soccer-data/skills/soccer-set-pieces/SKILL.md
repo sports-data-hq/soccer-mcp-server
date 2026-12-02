@@ -11,7 +11,7 @@ metadata:
 Set pieces are a share of goals that general shot data blurs. This skill pulls the set-piece events StrikerAPI holds for matches, counts them, and reports only what the rows show.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the StrikerAPI MCP server (`https://mcp.strikerapi.com/mcp`). Call them; never fill in a number from memory.
 - Seasons are named by the year they start (2025 = 2025-26); MLS, NWSL, Liga MX, Brazil and Argentina are calendar years. Pass `league` (soccer is the Premier League). Club ids from `list_teams` (1 cr), players from `search_players` (1 cr), matches from `list_games` (2 cr).
 - `get_events(game_id, kind: "set_pieces")` (10 cr) is the only set-piece source. Check first: pull one match and confirm set-piece rows come back. Older matches carry goals, cards and substitutions only, and some leagues hold no shot detail, so an empty result means not held, not zero.

@@ -35,9 +35,9 @@
       "compare Liverpool and City styles",
       "does this team take shots from distance",
       "is it a possession team",
-      "how many shots do they concede",
+      "how direct are Newcastle",
       "what formation do they play",
-      "does Newcastle create quality chances"
+      "do Villa play out from the back"
     ],
     "should_not": [
       "xG breakdown of Arsenal vs Chelsea",
