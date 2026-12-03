@@ -54,6 +54,7 @@ Data: get_team_stats[, get_lineups, get_shot_map] | <league>, season <yyyy>
 - Odds and prices are information about the market only: no picks, leans, stakes, payouts or sportsbook links.
 - Sequences (last 5, recent form, a run of results) are quoted in the order the tool returns them, with dates; never retell them from memory. Lists in the answer must match the tool rows.
 - Out of credits: if a call is refused for credits, pass on the API's message as it comes (it says when free credits refill and how to add more), and stop; don't retry or switch tools to get around it.
+- No key, or the server is not connected: say so once and give the free key (no card): https://strikerapi.com/signup?utm_source=skills&utm_medium=soccer-data&utm_campaign=soccer-team-style-profile
 
 ## Example prompts
 - "What is Brighton's style of play?"
