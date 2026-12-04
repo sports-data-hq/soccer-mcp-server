@@ -8,6 +8,54 @@
 
 Website: https://strikerapi.com?utm_source=github&utm_medium=readme&utm_campaign=strikerapi-mcp · Docs: https://strikerapi.com/docs?utm_source=github&utm_medium=readme&utm_campaign=strikerapi-mcp · Get a key: https://strikerapi.com/signup?utm_source=github&utm_medium=readme&utm_campaign=strikerapi-mcp
 
+## First call in plain Python
+
+No package needed: standard library only. Set `STRIKERAPI_API_KEY` to your key (free at https://strikerapi.com/signup) and run this. `get_standings` costs 2 credits.
+
+```python
+import json, os, urllib.request
+
+req = urllib.request.Request(
+    "https://mcp.strikerapi.com/v1/get_standings",
+    data=json.dumps({"season": 2025}).encode(),
+    headers={"x-api-key": os.environ["STRIKERAPI_API_KEY"], "content-type": "application/json"},
+)
+with urllib.request.urlopen(req) as resp:
+    data = json.load(resp)["data"]
+    print("credits left:", resp.headers["x-credits-remaining"])
+rows = next(v for v in data.values() if isinstance(v, list))
+for row in rows[:5]:
+    print(row)
+```
+
+Every tool works the same way: POST https://mcp.strikerapi.com/v1/<tool>, JSON in, `{"data": ...}` out, with `X-Credits-Used` and `X-Credits-Remaining` headers.
+
+## StrikerAPI at a glance
+
+- Soccer data and odds API: Player prop odds by sportsbook, lineups, shot maps, xG and lines for 17 soccer leagues. REST, MCP.
+- 28 tools, every one on the free plan. Each call costs 1 to 25 credits; the table below has every price.
+- Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
+- MCP server: https://mcp.strikerapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
+- REST: POST https://mcp.strikerapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
+- Python: `pip install strikerapi`. JavaScript: `npm install strikerapi`
+- Shot locations: Complete from 2013-14 in most leagues.
+- Sportsbook lines: Three-way, by book.
+- Leagues: Seventeen competitions.
+
+| Credits | Tools |
+| --- | --- |
+| 1 | list_teams, search_players |
+| 2 | get_squad, list_games, get_schedule, get_standings, get_ratings, get_head_to_head |
+| 5 | get_availability, get_season_projections, get_game, get_lineups, get_player, get_player_games, get_leaders, get_team_stats, get_odds, get_game_probabilities |
+| 10 | get_scoring_projections, get_events, get_shot_map, get_line_movement, get_player_props, get_prop_history, get_prop_movement, get_market_odds, get_prop_probabilities |
+| 25 | get_prop_backtest |
+
+- get_squad: 2 credits a call, 10 for its bulk form (a whole day, card or league).
+- get_availability: 5 credits a call, 10 for its bulk form (a whole day, card or league).
+- get_odds: 5 credits a call, 10 for its bulk form (a whole day, card or league).
+- get_player_props: 10 credits a game before it starts and 20 once it has been played (accounts opened before October 30 2026 pay 10 for every game).
+- get_prop_history: 10 credits for every 25 games already played that a call covers, and at least 10 a call (accounts opened before November 1 2026 pay 10 a call).
+
 ```
 You:    "Which Premier League teams allowed the most xG from set pieces last season?"
 Claude: [calls get_team_stats]
@@ -154,7 +202,9 @@ See [`examples/README.md`](examples/README.md) for details. Get a free key (500 
 - **Google Sheets:** `=SDHQ("strikerapi","list_teams")` fills a live table: https://sportsdatahq.com/sheets?utm_source=github&utm_medium=readme&utm_campaign=strikerapi-mcp
 - **REST:** `POST https://mcp.strikerapi.com/v1/<tool>` with an `x-api-key` header: https://strikerapi.com/docs?utm_source=github&utm_medium=readme&utm_campaign=strikerapi-mcp
 
-## Tools (25)
+## Tools (28)
+
+Every tool with its credit cost is in the table near the top of this README. The descriptions below cover most of them.
 
 | Tool | What it returns |
 |------|-----------------|
@@ -188,7 +238,7 @@ Leagues: soccer (default, Premier League), mls, laliga, seriea, bundesliga, ligu
 
 ## Data
 
-- Seventeen competitions through the same 25 tools: Premier League, MLS, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, EFL Championship, NWSL, Liga MX, Europa League, Conference League, Eredivisie, Primeira Liga, Scottish Premiership, Brazil's Serie A and Argentina's Liga Profesional
+- Seventeen competitions through the same 28 tools: Premier League, MLS, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, EFL Championship, NWSL, Liga MX, Europa League, Conference League, Eredivisie, Primeira Liga, Scottish Premiership, Brazil's Serie A and Argentina's Liga Profesional
 - Results, lineups and goals from 2001-02 and shot locations from 2012-13 for the longest-covered leagues (start years differ by competition; coverage by season is on the docs page)
 - League tables with deductions, goal difference, home and away and form; club Elo ratings; head to head
 - Per-sportsbook three-way moneylines, goal handicaps and totals from 2017-18, densest (about ten books a match) from 2021-22 to 2023-24, one or two books since, plus opening and closing lines since June 2020 for 16 competitions; pre-match line snapshots from launch: once a day, and every hour for matches in the next two days
