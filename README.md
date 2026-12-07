@@ -33,7 +33,7 @@ Every tool works the same way: POST https://mcp.strikerapi.com/v1/<tool>, JSON i
 ## StrikerAPI at a glance
 
 - Soccer data and odds API: Player prop odds by sportsbook, lineups, shot maps, xG and lines for 17 soccer leagues. REST, MCP.
-- 28 tools, every one on the free plan. Each call costs 1 to 25 credits; the table below has every price.
+- 31 tools, every one on the free plan. Each call costs 1 to 25 credits; the table below has every price.
 - Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
 - MCP server: https://mcp.strikerapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
 - REST: POST https://mcp.strikerapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
@@ -44,9 +44,9 @@ Every tool works the same way: POST https://mcp.strikerapi.com/v1/<tool>, JSON i
 
 | Credits | Tools |
 | --- | --- |
-| 1 | list_teams, search_players |
+| 1 | list_teams, search_players, get_data_status |
 | 2 | get_squad, list_games, get_schedule, get_standings, get_ratings, get_head_to_head |
-| 5 | get_availability, get_season_projections, get_game, get_lineups, get_player, get_player_games, get_leaders, get_team_stats, get_odds, get_game_probabilities |
+| 5 | get_availability, get_season_projections, get_game, get_lineups, get_player, get_player_games, get_leaders, get_team_stats, get_odds, get_game_probabilities, get_line_at_time, get_rest_and_travel |
 | 10 | get_scoring_projections, get_events, get_shot_map, get_line_movement, get_player_props, get_prop_history, get_prop_movement, get_market_odds, get_prop_probabilities |
 | 25 | get_prop_backtest |
 
@@ -202,7 +202,7 @@ See [`examples/README.md`](examples/README.md) for details. Get a free key (500 
 - **Google Sheets:** `=SDHQ("strikerapi","list_teams")` fills a live table: https://sportsdatahq.com/sheets?utm_source=github&utm_medium=readme&utm_campaign=strikerapi-mcp
 - **REST:** `POST https://mcp.strikerapi.com/v1/<tool>` with an `x-api-key` header: https://strikerapi.com/docs?utm_source=github&utm_medium=readme&utm_campaign=strikerapi-mcp
 
-## Tools (28)
+## Tools (31)
 
 Every tool with its credit cost is in the table near the top of this README. The descriptions below cover most of them.
 
@@ -233,12 +233,15 @@ Every tool with its credit cost is in the table near the top of this README. The
 | `get_game_probabilities` | What the market thinks of a game: average implied and fair probability for the result (home, draw, away), handicaps and totals |
 | `get_prop_probabilities` | What the market thinks of a game's player props: average implied and fair probability for each player and line |
 | `get_prop_backtest` | How often a kind of player prop hit against what the market implied, by your filters, since 2024 |
+| `get_line_at_time` | A sportsbook's line at a given moment against the close, for a game or a player prop |
+| `get_rest_and_travel` | A team's rest days, back-to-backs and travel, game by game |
+| `get_data_status` | How fresh each dataset is: last updated, update cadence and status |
 
 Leagues: soccer (default, Premier League), mls, laliga, seriea, bundesliga, ligue1, ucl, championship, nwsl, ligamx, uel, uecl, eredivisie, primeira, scotland, brazil, argentina (pass `league` to any tool).
 
 ## Data
 
-- Seventeen competitions through the same 28 tools: Premier League, MLS, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, EFL Championship, NWSL, Liga MX, Europa League, Conference League, Eredivisie, Primeira Liga, Scottish Premiership, Brazil's Serie A and Argentina's Liga Profesional
+- Seventeen competitions through the same 31 tools: Premier League, MLS, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, EFL Championship, NWSL, Liga MX, Europa League, Conference League, Eredivisie, Primeira Liga, Scottish Premiership, Brazil's Serie A and Argentina's Liga Profesional
 - Results, lineups and goals from 2001-02 and shot locations from 2012-13 for the longest-covered leagues (start years differ by competition; coverage by season is on the docs page)
 - League tables with deductions, goal difference, home and away and form; club Elo ratings; head to head
 - Per-sportsbook three-way moneylines, goal handicaps and totals from 2017-18, densest (about ten books a match) from 2021-22 to 2023-24, one or two books since, plus opening and closing lines since June 2020 for 16 competitions; pre-match line snapshots from launch: once a day, and every hour for matches in the next two days
