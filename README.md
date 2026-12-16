@@ -33,7 +33,7 @@ Every tool works the same way: POST https://mcp.strikerapi.com/v1/<tool>, JSON i
 ## StrikerAPI at a glance
 
 - Soccer data and odds API: Player prop odds by sportsbook, lineups, shot maps, xG and lines for 17 soccer leagues. REST, MCP.
-- 31 tools, every one on the free plan. Each call costs 1 to 25 credits; the table below has every price.
+- 38 tools, every one on the free plan. Each call costs 1 to 25 credits; the table below has every price.
 - Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
 - MCP server: https://mcp.strikerapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
 - REST: POST https://mcp.strikerapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
@@ -44,11 +44,12 @@ Every tool works the same way: POST https://mcp.strikerapi.com/v1/<tool>, JSON i
 
 | Credits | Tools |
 | --- | --- |
+| 0 | get_season_file |
 | 1 | list_teams, search_players, get_data_status |
-| 2 | get_squad, list_games, get_schedule, get_standings, get_ratings, get_head_to_head |
-| 5 | get_availability, get_season_projections, get_game, get_lineups, get_player, get_player_games, get_leaders, get_team_stats, get_odds, get_game_probabilities, get_line_at_time, get_rest_and_travel |
-| 10 | get_scoring_projections, get_events, get_shot_map, get_line_movement, get_player_props, get_prop_history, get_prop_movement, get_market_odds, get_prop_probabilities |
-| 25 | get_prop_backtest |
+| 2 | list_games, get_schedule, get_standings, get_ratings, get_head_to_head, get_squad |
+| 5 | get_game, get_lineups, get_availability, get_injuries, get_player, get_player_games, get_leaders, get_team_stats, get_fantasy_points, get_odds, get_line_at_time, get_rest_and_travel, get_game_probabilities, get_season_projections, get_strength_of_schedule |
+| 10 | get_events, get_shot_map, get_line_movement, get_player_props, get_prop_history, get_prop_movement, get_market_odds, get_prop_probabilities, get_fair_prices, get_scoring_projections |
+| 25 | get_prop_correlation, get_prop_backtest, get_book_accuracy |
 
 - get_squad: 2 credits a call, 10 for its bulk form (a whole day, card or league).
 - get_availability: 5 credits a call, 10 for its bulk form (a whole day, card or league).
@@ -241,7 +242,7 @@ Leagues: soccer (default, Premier League), mls, laliga, seriea, bundesliga, ligu
 
 ## Data
 
-- Seventeen competitions through the same 31 tools: Premier League, MLS, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, EFL Championship, NWSL, Liga MX, Europa League, Conference League, Eredivisie, Primeira Liga, Scottish Premiership, Brazil's Serie A and Argentina's Liga Profesional
+- Seventeen competitions through the same 38 tools: Premier League, MLS, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, EFL Championship, NWSL, Liga MX, Europa League, Conference League, Eredivisie, Primeira Liga, Scottish Premiership, Brazil's Serie A and Argentina's Liga Profesional
 - Results, lineups and goals from 2001-02 and shot locations from 2012-13 for the longest-covered leagues (start years differ by competition; coverage by season is on the docs page)
 - League tables with deductions, goal difference, home and away and form; club Elo ratings; head to head
 - Per-sportsbook three-way moneylines, goal handicaps and totals from 2017-18, densest (about ten books a match) from 2021-22 to 2023-24, one or two books since, plus opening and closing lines since June 2020 for 16 competitions; pre-match line snapshots from launch: once a day, and every hour for matches in the next two days
