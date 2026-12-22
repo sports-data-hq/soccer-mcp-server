@@ -35,7 +35,7 @@ Every tool works the same way: POST https://mcp.strikerapi.com/v1/<tool>, JSON i
 - Soccer data and odds API: Player prop odds by sportsbook, lineups, shot maps, xG and lines for 17 soccer leagues. REST, MCP.
 - 38 tools, every one on the free plan. Each call costs 1 to 25 credits; the table below has every price.
 - Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
-- MCP server: https://mcp.strikerapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
+- MCP server: https://mcp.strikerapi.com/mcp (sign in when your client asks; no key needed)
 - REST: POST https://mcp.strikerapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
 - Python: `pip install strikerapi`. JavaScript: `npm install strikerapi`
 - Shot locations: Complete from 2013-14 in most leagues.
@@ -151,7 +151,7 @@ This is a hosted (remote) MCP server over Streamable HTTP. There is nothing to i
 **Claude Code**
 
 ```bash
-claude mcp add --transport http strikerapi "https://mcp.strikerapi.com/mcp?key=YOUR_API_KEY"
+claude mcp add --transport http strikerapi https://mcp.strikerapi.com/mcp
 ```
 
 **Claude Desktop, Cursor and other clients**
@@ -160,18 +160,18 @@ claude mcp add --transport http strikerapi "https://mcp.strikerapi.com/mcp?key=Y
 {
   "mcpServers": {
     "strikerapi": {
-      "url": "https://mcp.strikerapi.com/mcp?key=YOUR_API_KEY"
+      "url": "https://mcp.strikerapi.com/mcp"
     }
   }
 }
 ```
 
-The key can also be sent as an `x-api-key` header or `Authorization: Bearer`. Connecting and listing tools works without a key; calling a tool needs one.
+Your client signs you in the first time it uses the server (in Claude Code, run `/mcp`). To use a key instead, set it as the environment variable `STRIKERAPI_API_KEY` yourself and reference it from the config (see [llms-install.md](llms-install.md)). Do not put a key in the URL, and do not paste it into a chat with an AI assistant. Connecting and listing tools works without a key; calling a tool needs one.
 
 **REST**
 
 ```bash
-curl -X POST https://mcp.strikerapi.com/v1/list_teams -H "x-api-key: YOUR_API_KEY"
+curl -X POST https://mcp.strikerapi.com/v1/list_teams -H "x-api-key: $STRIKERAPI_API_KEY"
 ```
 
 Every tool is `POST /v1/{tool}` with a JSON body.
